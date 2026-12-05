@@ -151,85 +151,170 @@ CERTIFICATIONS = [
 ]
 
 # -----------------------------
-# PROJECTS
-# -----------------------------
-PROJECTS = [
-    {
-        "name": "Personal Resume Website",
-        "description": "Built a personal resume website using Python and Streamlit to showcase my profile, skills, work experience, and projects.",
-        "tools": "Python, Streamlit, Anaconda",
-        "link": "https://your-project-link.com"
-    },
-    {
-        "name": "Data Analysis Project",
-        "description": "Analyzed sample sales data to identify trends, top-performing products, and monthly revenue patterns.",
-        "tools": "Python, Pandas, Excel",
-        "link": "https://your-project-link.com"
-   }
-]
-
-# -----------------------------
 # CUSTOM CSS DESIGN
 # -----------------------------
 st.markdown("""
 <style>
-    .main {
-        background-color: #f7f9fc;
+    .stApp {
+        background-color: #FFFFFF;
+        color: #334155;
+        font-family: 'Segoe UI', sans-serif;
     }
 
-    h1, h2, h3 {
-        color: #1f2937;
+    .block-container {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        padding-left: 3rem;
+        padding-right: 3rem;
+        max-width: 1200px;
+    }
+
+    h1 {
+        color: #0F172A;
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+    }
+
+    h2 {
+        color: #0F172A;
+        font-size: 28px;
+        font-weight: 650;
+        margin-bottom: 1rem;
+        margin-top: 0.5rem;
+    }
+
+    h3 {
+        color: #1E293B;
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    p, li, div {
+        color: #334155;
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .hero-subtitle {
+        font-size: 22px;
+        color: #475569;
+        font-weight: 500;
+        margin-bottom: 1rem;
+    }
+
+    .info-line {
+        font-size: 16px;
+        color: #64748B;
+        margin-bottom: 0.4rem;
     }
 
     .section-card {
-        background-color: white;
-        padding: 25px;
-        border-radius: 15px;
-        margin-bottom: 20px;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    background: #F5F9FF;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid #DCE8F5;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.04);
     }
 
+
     .small-text {
-        color: #6b7280;
+        color: #64748B;
         font-size: 15px;
+        margin-top: -5px;
+        margin-bottom: 10px;
     }
 
     .tag {
         display: inline-block;
-        background-color: #e0f2fe;
-        color: #0369a1;
-        padding: 6px 12px;
-        margin: 5px;
-        border-radius: 20px;
+        background-color: #DBEAFE;
+        color: #1D4ED8;
+        padding: 8px 14px;
+        margin: 6px 8px 6px 0;
+        border-radius: 999px;
         font-size: 14px;
+        font-weight: 500;
+        border: 1px solid #BFDBFE;
     }
 
     .contact-box {
-        background-color: #111827;
-        color: white;
-        padding: 25px;
-        border-radius: 15px;
+        background-color: #EFF6FF;
+        color: #0F172A;
+        padding: 32px;
+        border-radius: 18px;
         text-align: center;
+        border: 1px solid #BFDBFE;
+        margin-top: 10px;
     }
 
     .contact-box a {
-        color: #93c5fd;
+        color: #25deeb;
         text-decoration: none;
+        font-weight: 600;
+    }
+
+    a {
+        color: #25deeb;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #1D4ED8;
+    }
+
+    hr {
+        border: none;
+        height: 1px;
+        background-color: #E2E8F0;
+        margin-top: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* Download button styling */
+    div.stDownloadButton > button {
+        background-color: #25deeb;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    div.stDownloadButton > button:hover {
+        background-color: #1D4ED8;
+        color: white;
+        border: none;
+    }
+
+    div.stDownloadButton > button:focus {
+        box-shadow: none;
+        outline: none;
     }
 </style>
 """, unsafe_allow_html=True)
-
 # -----------------------------
 # HEADER SECTION
 # -----------------------------
 col1, col2 = st.columns([1, 2])
 
 with col1:
-    if profile_pic_path.exists():
-        image = Image.open(profile_pic_path)
-        st.image(image, width=220)
-    else:
-        st.info("Add a profile photo named profile_photo.jpg in this folder.")
+    st.write("")
+    st.write("")
+    st.write("")
+    st.write("")
+
+    left_space, photo_col, right_space = st.columns([1, 3, 1])
+
+    with photo_col:
+        if profile_pic_path.exists():
+            image = Image.open(profile_pic_path)
+            st.image(image, width=300)
+        else:
+            st.info("Add your profile photo as 'profile_photo.jpg' in the project folder.")
 
 with col2:
     st.title(NAME)
@@ -327,26 +412,11 @@ for cert in CERTIFICATIONS:
 st.markdown('</div>', unsafe_allow_html=True)
 
 # -----------------------------
-# PROJECTS
-# -----------------------------
-st.markdown('<div class="section-card">', unsafe_allow_html=True)
-st.header("Projects")
-
-for project in PROJECTS:
-    st.subheader(project["name"])
-    st.write(project["description"])
-    st.write(f"**Tools Used:** {project['tools']}")
-    st.write(f"[View Project]({project['link']})")
-    st.write("")
-
-st.markdown('</div>', unsafe_allow_html=True)
-
-# -----------------------------
 # CONTACT SECTION
 # -----------------------------
 st.markdown("""
 <div class="contact-box">
-    <h2 style="color:white;">Let's Connect</h2>
+    <h2 style="color:red;">Let's Connect</h2>
     <p>I am open to job opportunities, collaborations, and professional networking.</p>
     <p>Email: <a href="mailto:your.email@example.com">your.email@example.com</a></p>
     <p>LinkedIn: <a href="https://www.linkedin.com/in/yourprofile">linkedin.com/in/yourprofile</a></p>
